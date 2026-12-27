@@ -2682,8 +2682,8 @@ button, a, input, select, textarea {
 
         const cap = s => String(s || 'pending').replace(/^./, c => c.toUpperCase());
         const demoDetails = {
-            'Room': 'B-204',
-            'Block': 'C Block',
+            'Room': 'B405',
+            'Block': 'Boys Block B',
             'Contact': '+91 98765 43210',
             'Parent Contact': '+91 91234 56780',
             'Status Changed': 'Awaiting status update'
@@ -2700,9 +2700,9 @@ button, a, input, select, textarea {
             return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
         };
         const event = (date, title, note) => `<div class="timeline-entry"><span class="timeline-date">${timelineDate(date)}</span><div class="timeline-card"><strong>${escapeHTML(title)}</strong><span class="timeline-note">${escapeHTML(note)}</span></div></div>`;
-        const name = document.querySelector('.user-name')?.textContent.trim() || 'Santa';
+        const name = document.querySelector('.user-name')?.textContent.trim() || 'YELCHURI GUNA VARDHAN';
         // Demo student ID: same 10-character length as the reference ID.
-        const studentId = '24CS7B1936';
+        const studentId = '25KA1A0508';
 
         let timeline = event(req.createdAt, 'Pending', 'Outing requested.');
         if (req.status === 'approved') timeline += event(req.updatedAt || req.createdAt, 'Approved', 'Outing approved.');
@@ -2875,7 +2875,7 @@ button, a, input, select, textarea {
                     
                 </div>
                 <div>
-                    <div class="user-name">santa</div>
+                    <div class="user-name">YELCHURI GUNA VARDHAN</div>
                     <div class="user-role" style="padding: 0;color: #6b7280;font-weight: 500;">
                         Student
                     </div>
@@ -2896,8 +2896,8 @@ button, a, input, select, textarea {
                         
                     </div>
                     <div style="margin-left: 20px;">
-                        <div class="profile-name">santa</div>
-                        <div class="profile-email">santa@gmail.com</div>
+                        <div class="profile-name">YELCHURI GUNA VARDHAN</div>
+                        <div class="profile-email">YELCHURI GUNA VARDHAN@gmail.com</div>
                         
                         <a href="#" data-static-nav="true" class="profile-link" >Manage Account</a><br>
                         
@@ -3662,6 +3662,71 @@ document.addEventListener('DOMContentLoaded', function () {
     #outing-request-btn { padding: 8px 9px !important; font-size: 12px !important; }
     .outing-table tbody tr { padding: 16px 12px 12px !important; }
     .outing-table tbody tr td:nth-child(5) { right: 12px !important; top: 15px !important; }
+}
+</style>
+
+
+<style id="mobile-details-stack-and-dividers">
+/* Mobile details: keep subtle dividers and keep each value to the right of its label. */
+@media (max-width: 768px) {
+    #outingDetailsView .detail-row {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding: 8px 0 !important;
+        margin: 0 !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+    #outingDetailsView .detail-row:last-child {
+        border-bottom: 0 !important;
+    }
+    #outingDetailsView .detail-row .detail-label {
+        flex: 0 0 38% !important;
+        width: 38% !important;
+        max-width: 120px !important;
+        line-height: 1.4 !important;
+    }
+    #outingDetailsView .detail-row .detail-value {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        text-align: right !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere;
+    }
+    #outingDetailsView .reason-detail-row {
+        gap: 3px !important;
+        padding: 8px 0 !important;
+        border-bottom: 1px solid #e5e7eb !important;
+    }
+    #outingDetailsView .reason-detail-row .outing-reason {
+        margin: 3px 0 0 !important;
+    }
+    #outingDetailsView .outing-header {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        margin: 0 0 20px !important;
+        color: #111827;
+        font: 16px "Segoe UI", Urbanist, Arial, sans-serif;
+    }
+    #outingDetailsView .outing-header > div:first-child { min-width: 0; }
+    #outingDetailsView .outing-header > div:last-child {
+        flex: 0 0 auto !important;
+        margin: 0 0 0 auto !important;
+    }
+    #outingDetailsView .outing-header h1 {
+        margin: 0 !important;
+        font-size: 20px !important;
+        line-height: 30px !important;
+    }
+    #outingDetailsView .outing-id { margin: 0 !important; line-height: 18px !important; }
 }
 </style>
 
