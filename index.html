@@ -3410,6 +3410,261 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
+<style id="mobile-details-button-fix">
+/* The outing table has six columns; column six contains the Actions buttons. */
+@media (max-width: 768px) {
+    .outing-table tbody tr {
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+    .outing-table tbody tr td:nth-child(6) {
+        display: flex !important;
+        position: static !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-top: 8px !important;
+        padding: 0 !important;
+        gap: 8px !important;
+        align-items: center !important;
+        justify-content: stretch !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    .outing-table tbody tr td:nth-child(6) .btn,
+    .outing-table tbody tr td:nth-child(6) button {
+        display: inline-flex !important;
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        min-height: 42px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    /* Remove the old incorrect seventh-column action styling. */
+    .outing-table tbody tr td:nth-child(7) { display: none !important; }
+}
+</style>
+
+
+<style id="mobile-layout-match-reference">
+/* Match the supplied mobile reference: compact header, two-column stats,
+   and outing requests rendered as full-width cards with a Details action. */
+@media (max-width: 768px) {
+    .outing-container {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 18px 14px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+        margin: 0 !important;
+    }
+
+    .outing-header {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+        margin-bottom: 18px !important;
+    }
+    .outing-header > div {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+    .outing-header h1 {
+        font-size: clamp(20px, 5.5vw, 26px) !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+    .outing-subtitle {
+        display: block !important;
+        font-size: clamp(12px, 3.5vw, 15px) !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        max-width: none !important;
+        margin-top: 5px !important;
+    }
+    #outing-request-btn {
+        flex: 0 0 auto !important;
+        min-height: 42px !important;
+        padding: 9px 12px !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        border-radius: 10px !important;
+    }
+
+    .summary-cards {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        margin: 22px 0 30px !important;
+    }
+    .summary-card {
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+        min-height: 96px !important;
+        padding: 16px 13px !important;
+        border-radius: 16px !important;
+        justify-content: flex-start !important;
+    }
+    .summary-card .card-title {
+        display: flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: clamp(11px, 3.2vw, 14px) !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+    .summary-card .card-title svg {
+        flex: 0 0 auto !important;
+        width: 16px !important;
+        height: 16px !important;
+        margin: 0 !important;
+    }
+    .summary-card .card-value {
+        font-size: clamp(25px, 7vw, 32px) !important;
+        line-height: 1.1 !important;
+        margin-top: 14px !important;
+    }
+
+    .outing-table-container,
+    .table-container {
+        width: 100% !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .outing-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    .outing-table thead { display: none !important; }
+    .outing-table,
+    .outing-table tbody { display: block !important; width: 100% !important; }
+    .outing-table tbody tr {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 7px 0 !important;
+        padding: 18px 14px 14px !important;
+        margin: 0 0 14px !important;
+        border: 1px solid #e5e7eb !important;
+        border-radius: 18px !important;
+        background: #f7f6ff !important;
+        box-shadow: 0 1px 3px rgba(20, 24, 70, .06) !important;
+    }
+    .outing-table tbody tr td {
+        position: static !important;
+        display: flex !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        align-items: center !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: normal !important;
+    }
+    /* Request type and approval badge share the first row. */
+    .outing-table tbody tr td:nth-child(1) {
+        width: 100% !important;
+        padding-right: 112px !important;
+        margin: 0 0 4px !important;
+        color: #1a237e !important;
+        font-size: 17px !important;
+        font-weight: 700 !important;
+        line-height: 1.3 !important;
+        overflow-wrap: anywhere !important;
+    }
+    .outing-table tbody tr td:nth-child(5) {
+        position: absolute !important;
+        top: 17px !important;
+        right: 14px !important;
+        display: flex !important;
+        width: auto !important;
+        max-width: 45% !important;
+        justify-content: flex-end !important;
+    }
+    .outing-table tbody tr td:nth-child(2),
+    .outing-table tbody tr td:nth-child(3) {
+        display: inline-flex !important;
+        width: auto !important;
+        color: #6b7280 !important;
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+    .outing-table tbody tr td:nth-child(2) { margin-right: 8px !important; }
+    .outing-table tbody tr td:nth-child(3)::before {
+        content: "to" !important;
+        margin-right: 7px !important;
+        color: #9ca3af !important;
+        font-style: normal !important;
+    }
+    .outing-table tbody tr td:nth-child(4) {
+        display: -webkit-box !important;
+        width: 100% !important;
+        margin: 8px 0 9px !important;
+        color: #111827 !important;
+        font-size: 14px !important;
+        line-height: 1.45 !important;
+        overflow: hidden !important;
+        overflow-wrap: anywhere !important;
+        -webkit-line-clamp: 3 !important;
+        -webkit-box-orient: vertical !important;
+    }
+    .outing-table tbody tr td:nth-child(6) {
+        display: flex !important;
+        width: 100% !important;
+        margin-top: 3px !important;
+        justify-content: stretch !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    .outing-table tbody tr td:nth-child(6) .btn,
+    .outing-table tbody tr td:nth-child(6) button {
+        display: flex !important;
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-height: 42px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 10px !important;
+        font-size: 14px !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
+@media (max-width: 390px) {
+    .outing-container { padding-left: 12px !important; padding-right: 12px !important; }
+    .summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+    .summary-card { padding: 13px 10px !important; }
+    #outing-request-btn { padding: 8px 9px !important; font-size: 12px !important; }
+    .outing-table tbody tr { padding: 16px 12px 12px !important; }
+    .outing-table tbody tr td:nth-child(5) { right: 12px !important; top: 15px !important; }
+}
+</style>
+
 </body>
 
 </html>
