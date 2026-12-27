@@ -1263,7 +1263,188 @@
                 100% { transform: rotate(360deg); }
             }
         </style>
-    </head>
+    
+<style id="mobile-device-compatibility">
+/* Responsive layout only: preserves existing controls, routes and interactions. */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+img, svg, video, canvas {
+    max-width: 100%;
+}
+button, a, input, select, textarea {
+    touch-action: manipulation;
+}
+@media (max-width: 768px) {
+    html { -webkit-text-size-adjust: 100%; }
+    body, .app, .main-content, .content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    .main-content, .main-content.collapsed {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        margin-top: 60px !important;
+        min-height: calc(100vh - 60px);
+    }
+    .content { padding-left: 0 !important; padding-right: 0 !important; }
+    .top-nav, .top-nav.collapsed {
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        min-height: 56px;
+        padding: 8px 12px !important;
+        gap: 8px;
+    }
+    .outing-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 14px 12px calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+        margin: 0 !important;
+    }
+    .outing-header {
+        width: 100%;
+        align-items: flex-start !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+    .outing-header > div { min-width: 0; max-width: 100%; }
+    .outing-header h1 {
+        white-space: normal !important;
+        overflow: visible !important;
+        overflow-wrap: anywhere;
+        text-overflow: clip !important;
+        font-size: clamp(18px, 5vw, 24px) !important;
+        line-height: 1.25;
+    }
+    .outing-subtitle {
+        white-space: normal !important;
+        overflow: visible !important;
+        overflow-wrap: anywhere;
+    }
+    #outing-request-btn, .outing-container .btn {
+        min-height: 42px;
+        max-width: 100%;
+        white-space: normal;
+    }
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+    .summary-card { min-width: 0; overflow-wrap: anywhere; }
+    .outing-table-container, .table-container {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .outing-table tbody tr { min-width: 0; }
+    #outingDetailsView {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+    #outingDetailsView .outing-header {
+        display: flex;
+        align-items: flex-start !important;
+        justify-content: space-between;
+        gap: 10px !important;
+        flex-wrap: wrap !important;
+    }
+    #outingDetailsView .outing-header > div { min-width: 0; }
+    #outingDetailsView .outing-id {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    #outingDetailsView .outing-details-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0 !important;
+        width: 100%;
+    }
+    #outingDetailsView .outing-details-grid > div { min-width: 0; }
+    #outingDetailsView .outing-card {
+        width: 100%;
+        min-width: 0;
+        padding: 14px !important;
+        margin-bottom: 14px !important;
+        overflow-wrap: anywhere;
+    }
+    #outingDetailsView .detail-row {
+        gap: 8px !important;
+        align-items: flex-start;
+    }
+    #outingDetailsView .detail-label {
+        flex: 0 0 min(38%, 120px) !important;
+        width: auto !important;
+    }
+    #outingDetailsView .detail-value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    #outingDetailsView .outing-reason {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    #outingDetailsView .timeline-entry,
+    #outingDetailsView .timeline-card { min-width: 0; }
+    #outingDetailsView .timeline-date {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+    .modal-overlay {
+        padding: 0 !important;
+        align-items: flex-end !important;
+    }
+    .modal-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: calc(100dvh - 12px) !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
+    }
+    .modal-header, .modal-body, .modal-footer {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+    input, select, textarea, .form-control, .select2-container {
+        max-width: 100%;
+        font-size: 16px !important;
+    }
+    .bottom-nav {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+}
+@media (max-width: 480px) {
+    .outing-container { padding-left: 10px !important; padding-right: 10px !important; }
+    .summary-cards { grid-template-columns: minmax(0, 1fr) !important; }
+    .summary-card { padding: 12px !important; }
+    #outingDetailsView { padding-left: 10px !important; padding-right: 10px !important; }
+    #outingDetailsView .outing-card { padding: 12px !important; }
+    #outingDetailsView .outing-status-badge { max-width: 100%; }
+    .outing-table tbody tr { padding: 12px !important; }
+    .modal-title { font-size: 1rem !important; }
+}
+@media (max-width: 360px) {
+    #outingDetailsView .detail-row { flex-wrap: wrap; }
+    #outingDetailsView .detail-label {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+    }
+    #outingDetailsView .detail-value {
+        width: 100%;
+        text-align: left !important;
+    }
+    .top-nav { padding-left: 8px !important; padding-right: 8px !important; }
+}
+</style>
+
+</head>
 
     <body class="bg-gray-lighter min-h-screen flex flex-col">
         <nav class="side-nav" id="sideNav">
@@ -2459,11 +2640,11 @@
 #outingDetailsView .student-name-block{display:flex;flex-direction:column;gap:3px;min-width:0}
 #outingDetailsView .student-name{font-family:"Segoe UI",Urbanist,Arial,sans-serif;font-size:14.4px;font-weight:600;color:#1A237E;line-height:1.35}
 #outingDetailsView .student-id{font-family:"Segoe UI",Urbanist,Arial,sans-serif;font-size:12px;font-weight:400;color:#6B7280;overflow-wrap:anywhere}
-#outingDetailsView .detail-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin:0;padding:10px 0;border-bottom:1px solid #e5e7eb}
-#outingDetailsView .detail-row:last-child{border-bottom:0}
+#outingDetailsView .detail-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin:0;padding:10px 0;border-bottom:none}
+#outingDetailsView .detail-row:last-child{border-bottom:none}
 #outingDetailsView .detail-label{flex:0 0 120px;width:120px;color:#6B7280;font-family:"Segoe UI",Urbanist,Arial,sans-serif;font-size:13.6px;font-weight:600;line-height:1.45}
 #outingDetailsView .detail-value{flex:1;min-width:0;text-align:right;color:#111827;font-family:"Segoe UI",Urbanist,Arial,sans-serif;font-size:13.6px;font-weight:500;overflow-wrap:anywhere;line-height:1.45}
-#outingDetailsView .reason-detail-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:10px 0;border-bottom:1px solid #e5e7eb}
+#outingDetailsView .reason-detail-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:10px 0;border-bottom:none}
 #outingDetailsView .reason-detail-row .detail-label{width:auto;flex:none}
 #outingDetailsView .outing-reason{display:block;width:100%;text-align:left;color:#111827;font-family:"Segoe UI",Urbanist,Arial,sans-serif;font-size:13.6px;font-weight:400;background:#F3F4FD;margin:8px 0 0;padding:12px;border-radius:6px;white-space:pre-line;line-height:1.45}
 #outingDetailsView .timeline{position:relative;border-left:2px solid #e5e7eb;padding-left:10px;margin-left:8px}
@@ -2501,8 +2682,8 @@
 
         const cap = s => String(s || 'pending').replace(/^./, c => c.toUpperCase());
         const demoDetails = {
-            'Room': 'B405',
-            'Block': 'Boys Block B',
+            'Room': 'B-204',
+            'Block': 'C Block',
             'Contact': '+91 98765 43210',
             'Parent Contact': '+91 91234 56780',
             'Status Changed': 'Awaiting status update'
@@ -2519,9 +2700,9 @@
             return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
         };
         const event = (date, title, note) => `<div class="timeline-entry"><span class="timeline-date">${timelineDate(date)}</span><div class="timeline-card"><strong>${escapeHTML(title)}</strong><span class="timeline-note">${escapeHTML(note)}</span></div></div>`;
-        const name = document.querySelector('.user-name')?.textContent.trim() || 'YELCHURI GUNA VARDHAN';
+        const name = document.querySelector('.user-name')?.textContent.trim() || 'Santa';
         // Demo student ID: same 10-character length as the reference ID.
-        const studentId = '25KA1A0508';
+        const studentId = '24CS7B1936';
 
         let timeline = event(req.createdAt, 'Pending', 'Outing requested.');
         if (req.status === 'approved') timeline += event(req.updatedAt || req.createdAt, 'Approved', 'Outing approved.');
@@ -2694,7 +2875,7 @@
                     
                 </div>
                 <div>
-                    <div class="user-name">YELCHURI GUNA VARDHAN</div>
+                    <div class="user-name">santa</div>
                     <div class="user-role" style="padding: 0;color: #6b7280;font-weight: 500;">
                         Student
                     </div>
@@ -2715,8 +2896,8 @@
                         
                     </div>
                     <div style="margin-left: 20px;">
-                        <div class="profile-name">YELCHURI GUNA VARDHAN</div>
-                        <div class="profile-email">YELCHURI GUNA VARDHAN@gmail.com</div>
+                        <div class="profile-name">santa</div>
+                        <div class="profile-email">santa@gmail.com</div>
                         
                         <a href="#" data-static-nav="true" class="profile-link" >Manage Account</a><br>
                         
