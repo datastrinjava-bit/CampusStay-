@@ -2445,7 +2445,7 @@ button, a, input, select, textarea {
                 </svg>
                 Remaining Outings
             </div>
-            <div class="card-value" id="10">10</div>
+            <div class="card-value" id="10">3</div>
         </div>
         
         <div class="summary-card">
@@ -2572,9 +2572,9 @@ button, a, input, select, textarea {
         const total = requests.length;
         const pending = requests.filter(r => r.status === 'pending').length;
         const approved = requests.filter(r => r.status === 'approved').length;
-        animateValue('totalOutingsValue', 0, total, 500);
+        animateValue('totalOutingsValue', 0, 13, 500);
         animateValue('pendingOutingsValue', 0, pending, 500);
-        animateValue('approvedOutingsValue', 0, approved, 500);
+        animateValue('approvedOutingsValue', 0, 8, 500);
     }
     function renderRequests() {
         const requests = loadRequests().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -3747,6 +3747,7 @@ document.addEventListener('DOMContentLoaded', function () {
 #outingDetailsView .outing-card.timeline-panel .timeline-entry:last-child{margin-bottom:0!important}
 #outingDetailsView .outing-card.timeline-panel .timeline-date{height:18px;margin:0 0 4px!important;font-size:12px!important;line-height:18px!important}
 #outingDetailsView .outing-card.timeline-panel .timeline-card{padding:7px 12px!important}
+#outingDetailsView .outing-card:has(.student-info) .detail-value{font-weight:600!important}
 </style>
 </body>
 
