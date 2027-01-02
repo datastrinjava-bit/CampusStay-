@@ -2657,6 +2657,8 @@ button, a, input, select, textarea {
 #outingDetailsView .timeline-note{display:block;color:#6b7280;font-family:'Segoe UI',Urbanist,Arial,sans-serif;font-size:14px;line-height:1.4}
 #outingDetailsView .timeline-heading{display:flex;align-items:center;gap:10px}
 #outingDetailsView .timeline-heading svg{width:23px;height:23px;flex:none;color:#1a237e}
+#outingDetailsView .card-title.icon-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:#1A237E;font-family:"Segoe UI",Urbanist,Arial,sans-serif;font-size:16px;line-height:24px}
+#outingDetailsView .icon-title svg{width:20px;height:20px;flex:none;color:#1A237E}
 #outingDetailsView small{display:block;color:var(--gray)}
 /* Header spacing and status badge styling */
 #outingDetailsView .outing-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:nowrap;margin:0 0 20px}
@@ -2704,8 +2706,8 @@ button, a, input, select, textarea {
         // Demo student ID: same 10-character length as the reference ID.
         const studentId = '25KA1A0508';
 
-        let timeline = event(req.createdAt, 'Pending', 'Outing requested.');
-        if (req.status === 'approved') timeline += event(req.updatedAt || req.createdAt, 'Approved', 'Outing approved.');
+        let timeline = event('2027-01-01T21:34', 'Pending', 'Outing requested.');
+        if (req.status === 'approved') timeline += event('2027-01-02T10:38', 'Approved', 'Outing approved.');
         if (req.status === 'cancelled') timeline += event(req.updatedAt || req.createdAt, 'Cancelled', 'Outing request cancelled.');
 
         const list = document.querySelector('.outing-container');
@@ -2720,7 +2722,7 @@ button, a, input, select, textarea {
             <div class="outing-details-grid">
                 <div>
                     <div class="outing-card">
-                        <div class="card-title">Student Information</div>
+                        <div class="card-title icon-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path></svg><span>Student Information</span></div>
                         <div class="student-info">
                             <div class="student-avatar">${escapeHTML(name.charAt(0))}</div>
                             <div class="student-name-block">
@@ -2731,18 +2733,18 @@ button, a, input, select, textarea {
                         ${row('Room')}${row('Block')}${row('Contact')}${row('Parent Contact')}
                     </div>
                     <div class="outing-card">
-                        <div class="card-title">Outing Details</div>
+                        <div class="card-title icon-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span>Outing Details</span></div>
                         ${row('Type', req.type)}
                         ${row('Duration', req.period + ' hour(s)')}
-                        ${row('From', formatDate(req.startAt))}
-                        ${row('To', formatDate(req.endAt))}
-                        ${row('Requested On', formatDate(req.createdAt))}
-                        ${row('Status Changed', req.status === 'approved' ? formatDate(req.createdAt) : '')}
+                        ${row('From', formatDate('2027-01-02T16:00'))}
+                        ${row('To', formatDate('2027-01-02T20:00'))}
+                        ${row('Requested On', formatDate('2027-01-01T21:34'))}
+                        ${row('Status Changed', req.status === 'approved' ? formatDate('2027-01-02T10:38') : '')}
                         <div class="reason-detail-row"><div class="detail-label">Reason</div><div class="detail-value outing-reason">${escapeHTML(req.reason)}</div></div>
                     </div>
                 </div>
                 <div>
-                    <div class="outing-card"><div class="card-title timeline-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span>Request Timeline</span></div><div class="timeline">${timeline}</div></div>
+                    <div class="outing-card timeline-panel"><div class="card-title timeline-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span>Request Timeline</span></div><div class="timeline">${timeline}</div></div>
                     <div class="outing-card"><div class="card-title">Admin Notes</div><small style="text-align:center">No admin notes yet</small></div>
                 </div>
             </div>
@@ -3730,6 +3732,22 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 </style>
 
+<style>
+#outingDetailsView .outing-card.timeline-panel{padding:16px!important;background:#FFFFFF;color:#111827;font:16px "Segoe UI",Urbanist,Arial,sans-serif}
+#outingDetailsView .outing-card.timeline-panel .card-title{display:flex;align-items:center;gap:10px;margin:0 0 12px!important;font-size:16px!important;line-height:24px!important;color:#1A237E}
+#outingDetailsView .outing-card.timeline-panel .timeline-heading svg{width:20px;height:20px}
+#outingDetailsView .outing-card.timeline-panel .timeline-entry{margin-bottom:17px!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-entry:last-child{margin-bottom:0!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-card{padding:12px!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-date{display:block;margin:0 0 7px!important;color:#6B7280!important;font:13.6px/1.35 "Segoe UI",Urbanist,Arial,sans-serif!important}
+#outingDetailsView .outing-card.timeline-panel .card-title{margin:0 0 32px!important}
+#outingDetailsView .outing-card.timeline-panel .timeline{margin-left:4px!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-entry::before{left:-17px!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-entry{margin-bottom:23.6px!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-entry:last-child{margin-bottom:0!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-date{height:18px;margin:0 0 4px!important;font-size:12px!important;line-height:18px!important}
+#outingDetailsView .outing-card.timeline-panel .timeline-card{padding:7px 12px!important}
+</style>
 </body>
 
 </html>
